@@ -1,0 +1,52 @@
+# Exported from dyne
+
+This repository's first commits were exported from https://github.com/physical-edge-native/dyne at commit
+`60671f25a97be640708e290e4b87e9ff9f8e3216` by `scripts/biot-export.sh` (dyne issue #331).
+
+- Directories that moved whole keep their history (`git subtree split`):
+  - `crates/sdf2d-grid-actor` → `crates/sdf2d-grid-actor`
+  - `crates/dyne-export` → `crates/biot-export`
+  - `crates/dyne-sim2d` → `crates/biot-sim2d`
+  - `vl53-eval` → `vl53-eval`
+  - `measured/2026-11-21-siteA-shape` → `measured/2026-11-21-siteA-shape`
+  - `measured/2026-10-11-vl53l5cx` → `measured/2026-10-11-vl53l5cx`
+  - `docs/demo/siteA-mujoco` → `docs/demo/siteA-mujoco`
+  - `docs/demo/siteA-openfoam` → `docs/demo/siteA-openfoam`
+- Files that moved one by one were copied without history; their history is in dyne up to that commit:
+  - `scripts/twin_demo.py`
+  - `scripts/twin_demo.ps1`
+  - `scripts/twin_demo_view.html`
+  - `scripts/twin_fake_nodes.py`
+  - `scripts/twin_growth.py`
+  - `scripts/twin_live.py`
+  - `scripts/twin_live_demo.ps1`
+  - `scripts/twin_physics.py`
+  - `scripts/room_shape_completion.py`
+  - `scripts/room_temp_learn_walls.py`
+  - `scripts/room_temp_model_error.py`
+  - `scripts/tutorial_room.py`
+  - `scripts/tutorial_room.sh`
+  - `scripts/tutorial_room.ps1`
+  - `scripts/coverage_study.py`
+  - `scripts/dynamic_shape_sweep.py`
+  - `scripts/shape_speedup_sweep.py`
+  - `scripts/dyne_shape_msg.py`
+  - `scripts/boundary_figure.py`
+  - `scripts/usd_check.py`
+  - `scripts/mjcf_check.py`
+  - `scripts/mjcf_room_check.py`
+  - `scripts/isaac_sim_room.py`
+  - `scripts/isaaclab_room.py`
+  - `scripts/isaaclab_go2_room.py`
+  - `scripts/isaaclab_nav_task.py`
+  - `scripts/rl_room_env.py`
+  - `scripts/rl_train_ppo.py`
+  - `scripts/vl53_log.py`
+  - `scripts/yaw_error_sweep.py`
+  - `docs/en/tutorial-room.md`
+  - `docs-site/tutorials/real-room.md`
+  - `docs-site/results/twin-growth.md`
+  - `docs-site/results/room-twin-cost.md`
+  - `docs-site/img/twin-growth-curve.png`
+  - `docs-site/img/twin-growth-snapshots.png`
+  - `docs-site/img/twin-growth.gif`
