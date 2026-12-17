@@ -31,17 +31,17 @@ done
 
 EXE=""
 case "$(uname -s)" in MINGW*|MSYS*|CYGWIN*) EXE=".exe" ;; esac
-SCENE="crates/dyne-sim2d/scenes/room6.txt"
-READINGS="crates/dyne-sim2d/scenes/room6_temp.csv"
+SCENE="crates/biot-sim2d/scenes/room6.txt"
+READINGS="crates/biot-sim2d/scenes/room6_temp.csv"
 SIM2="target/release/dyne-sim2d${EXE}"
 FOAM="target/release/dyne-foam${EXE}"
 WS="crates/sdf2d-grid-actor/target/wasm32-unknown-unknown/release/sdf2d_grid_actor.wasm"
-WH="crates/heat2d-actor/target/wasm32-unknown-unknown/release/heat2d_actor.wasm"
+WH="${DYNE_SRC:?set DYNE_SRC to a Dyne checkout}/crates/heat2d-actor/target/wasm32-unknown-unknown/release/heat2d_actor.wasm"
 
 echo "== [0] build: two WebAssembly actors (shape, heat) and the simulator and exporter =="
 (cd crates/sdf2d-grid-actor && cargo build --release --target wasm32-unknown-unknown)
-(cd crates/heat2d-actor && cargo build --release --target wasm32-unknown-unknown)
-cargo build --release -p dyne-sim2d -p dyne-export
+(cd "$DYNE_SRC/crates/heat2d-actor" && cargo build --release --target wasm32-unknown-unknown)
+cargo build --release -p biot-sim2d -p biot-export
 mkdir -p "$OUT"
 
 echo "== [1] the dummy room: $SCENE (walls, furniture, 54 distance sensors on 9 devices)"

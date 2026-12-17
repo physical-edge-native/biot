@@ -1,18 +1,23 @@
 [package]
-name = "dyne-sim2d"
+name = "biot-sim2d"
 version = "0.2.0"
 edition = "2021"
 license = "MIT OR Apache-2.0"
-repository = "https://github.com/physical-edge-native/dyne"
+repository = "https://github.com/physical-edge-native/biot"
 description = "Deterministic 2D multi-node simulator with packet loss, latency, pauses and partitions"
 
 [dependencies]
 wasmi = "0.47"
-dyne-core = { path = "../dyne-core" }
-dyne-wire = { path = "../dyne-wire" }
+dyne-core = { workspace = true }
+dyne-wire = { workspace = true }
 # The splitting rule and uneven blocks (issue #350).
-dyne-split = { path = "../dyne-split", default-features = false }
+dyne-split = { workspace = true }
 # Writes the final field as a VTK ImageData file (`--vti`).
-dyne-export = { path = "../dyne-export" }
+biot-export = { path = "../biot-export" }
 # 解析解の exp/sin を純Rustで計算する (OS間で出力をビット一致させるため)
 libm = "0.2"
+
+# the binary keeps its name, so the moved scripts and checks run as before
+[[bin]]
+name = "dyne-sim2d"
+path = "src/main.rs"

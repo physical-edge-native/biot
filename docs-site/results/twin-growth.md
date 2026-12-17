@@ -11,7 +11,7 @@ that takes.
 
 ## Setup
 
-- Room: `crates/dyne-sim2d/scenes/room6_move_pan4h.txt`, about 3.6 m × 2.7 m with a desk, a bed, a bookshelf and a
+- Room: `crates/biot-sim2d/scenes/room6_move_pan4h.txt`, about 3.6 m × 2.7 m with a desk, a bed, a bookshelf and a
   cardboard box that is moved at step 300.
 - Seven distance sensors in free corners, each turned by a servo through eight directions (one full turn every
   64 steps).
@@ -55,11 +55,11 @@ between devices in every step.
 ## Reproduce
 
 ```sh
-cargo build --release -p dyne-sim2d
+cargo build --release -p biot-sim2d
 (cd crates/sdf2d-grid-actor && cargo build --release --target wasm32-unknown-unknown)
 target/release/dyne-sim2d \
   --wasm crates/sdf2d-grid-actor/target/wasm32-unknown-unknown/release/sdf2d_grid_actor.wasm \
-  --scene crates/dyne-sim2d/scenes/room6_move_pan4h.txt --px 2 --py 2 --steps 700 --quiet \
+  --scene crates/biot-sim2d/scenes/room6_move_pan4h.txt --px 2 --py 2 --steps 700 --quiet \
   --growth-csv growth.csv --snapshot-every 8 --snapshot-dir snaps
 python scripts/twin_growth.py --growth growth.csv --snapshots snaps --out fig --panels 8,24,40,64,352,600
 ```

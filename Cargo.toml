@@ -1,0 +1,14 @@
+# biot: the digital twin (room shape and the physical fields on it), moved from physical-edge-native/dyne (dyne#331).
+# Dyne's crates come from dyne by git, pinned to the commit biot was exported from; moving the pin is its own pull
+# request with every bit-exact check passing.
+[workspace]
+resolver = "2"
+members = ["crates/biot-export", "crates/biot-sim2d"]
+# built separately for wasm32
+exclude = ["crates/sdf2d-grid-actor"]
+
+[workspace.dependencies]
+dyne-core = { git = "https://github.com/physical-edge-native/dyne", rev = "60671f25a97be640708e290e4b87e9ff9f8e3216" }
+dyne-wire = { git = "https://github.com/physical-edge-native/dyne", rev = "60671f25a97be640708e290e4b87e9ff9f8e3216" }
+# the splitting rule (dyne-split without threads or mlp-core)
+dyne-split = { git = "https://github.com/physical-edge-native/dyne", rev = "60671f25a97be640708e290e4b87e9ff9f8e3216", default-features = false }

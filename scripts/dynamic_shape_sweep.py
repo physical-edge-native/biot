@@ -1,7 +1,7 @@
 """形の変化への追従の掃引 (2026-11-11、docs/2026-11-11-dynamic-shape.md)。
 
 dyne-sim2d と格子型アクター (sdf2d-grid-actor) を、動く箱のある場面ファイル
-(crates/dyne-sim2d/scenes/room6_move.txt / room6_carry.txt) で、古い観測を忘れる仕組みの
+(crates/biot-sim2d/scenes/room6_move.txt / room6_carry.txt) で、古い観測を忘れる仕組みの
 設定を変えて走らせ、各ステップの採点 (--track-csv) から次を求める:
 
   - 跡が消えるまでの時間 t_clear: 移動から、箱の古い位置の付近の幻の表面 (正解の表面から 2h より
@@ -31,7 +31,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EXE = os.path.join(ROOT, "target", "release", "dyne-sim2d.exe")
 WASM = os.path.join(ROOT, "crates", "sdf2d-grid-actor", "target", "wasm32-unknown-unknown", "release",
                     "sdf2d_grid_actor.wasm")
-SCENES = os.path.join(ROOT, "crates", "dyne-sim2d", "scenes")
+SCENES = os.path.join(ROOT, "crates", "biot-sim2d", "scenes")
 FPS = 15.0
 STEPS = 600
 MOVE = 300

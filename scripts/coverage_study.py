@@ -2,8 +2,8 @@
 """少ない測距センサで部屋の形をどこまで作れるかの比較 (2026-11-11、docs/2026-11-11-sensor-coverage-study.md)。
 
 何をするか:
-  6 畳の部屋 (crates/dyne-sim2d/scenes/room6.txt と同じ家具) で、センサの台数・置き方・
-  サーボで振る/手で回す場合を場面ファイル (crates/dyne-sim2d/scenes/study/) にして、
+  6 畳の部屋 (crates/biot-sim2d/scenes/room6.txt と同じ家具) で、センサの台数・置き方・
+  サーボで振る/手で回す場合を場面ファイル (crates/biot-sim2d/scenes/study/) にして、
   既存の道具をそのまま使って比べる:
     1. dyne-sim2d + 形状の格子型アクター (sdf2d-grid-actor) で形状を推定 (CSV)
     2. scripts/twin_demo.py で USD / MJCF を作る
@@ -37,7 +37,7 @@ sys.path.insert(0, HERE)
 import twin_demo  # noqa: E402
 import mjcf_check  # noqa: E402
 
-SCN_DIR = os.path.join(ROOT, "crates", "dyne-sim2d", "scenes", "study")
+SCN_DIR = os.path.join(ROOT, "crates", "biot-sim2d", "scenes", "study")
 OUT = os.path.join(ROOT, "demo_out", "coverage_study")
 PY = sys.executable
 
@@ -61,7 +61,7 @@ CORNERS = [
     (0.05, 2.30, -45, "西の壁と本棚の角"),
     (1.80, 2.65, -90, "北の壁の中央"),
 ]
-# 置き方 A = crates/dyne-sim2d/scenes/room6_move.txt のセンサ (壁の前から部屋の中を向く、実験6の仮置き)
+# 置き方 A = crates/biot-sim2d/scenes/room6_move.txt のセンサ (壁の前から部屋の中を向く、実験6の仮置き)
 WALLS = [
     (0.05, 1.0, 0, "西の壁の前から東"),
     (0.05, 2.0, -15, "西の壁の前 (本棚の手前) から東南東"),
@@ -184,7 +184,7 @@ def pan_sensors(mounts, k):
 def make_configs():
     sc = scene_dict()
     cfgs = {}
-    cfgs["REF"] = dict(scene=os.path.join(ROOT, "crates", "dyne-sim2d", "scenes", "room6.txt"),
+    cfgs["REF"] = dict(scene=os.path.join(ROOT, "crates", "biot-sim2d", "scenes", "room6.txt"),
                        sim=["--px", "8", "--py", "4", "--zones", "64", "--fov-deg", "60", "--noise-m", "0.002"],
                        zones=64, fov=60, label="参照: 54台 × 64方向 (視野60度、雑音2 mm)", time="-")
     real = ["--px", "4", "--py", "2", "--zones", "8", "--fov-deg", "45", "--noise-m", "0.008"]

@@ -20,7 +20,7 @@ dyne-sim2d と格子型アクター (sdf2d-grid-actor のフル版。f32 版は 
   - 距離の反復の間引き --sweep-every 1 / 2 / 4
   - 視野の中だけの減衰 --decay-in-view
 
-使い方 (リポジトリのルートで。先に scripts\\build-actor-wasm.ps1 と cargo build --release -p dyne-sim2d):
+使い方 (リポジトリのルートで。先に scripts\\build-actor-wasm.ps1 と cargo build --release -p biot-sim2d):
   .venv\\Scripts\\python.exe scripts\\shape_speedup_sweep.py [--jobs 6] [--out demo_out\\shape_speedup]
 """
 import argparse
@@ -41,7 +41,7 @@ WASM = {
     "f64": os.path.join(ROOT, "crates", "sdf2d-grid-actor", "target", REL),
     "f32": os.path.join(ROOT, "crates", "sdf2d-grid-actor", "target-f32", REL),
 }
-SCENES = os.path.join(ROOT, "crates", "dyne-sim2d", "scenes")
+SCENES = os.path.join(ROOT, "crates", "biot-sim2d", "scenes")
 STEPS = 600
 # 推奨の忘れる仕組み (docs/2026-11-11-dynamic-shape.md)
 FORGET = ["--disagree", "0.1", "--disagree-w", "1", "--decay", "0.9", "--w-forget", "0.3"]

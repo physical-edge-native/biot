@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Draw the figure that explains what a *boundary* is (GitHub issue #195).
 
-The figure uses the room of the room tutorial (crates/dyne-sim2d/scenes/room6.txt, split into 8 x 4 regions as in
+The figure uses the room of the room tutorial (crates/biot-sim2d/scenes/room6.txt, split into 8 x 4 regions as in
 docs-site/guide/tutorial-room.md), because the record of the 2026-11-21 hardware room run is not published yet.
 
 What it shows, in two panels:
@@ -37,7 +37,7 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import twin_demo  # noqa: E402
 
-SCENE = os.path.join(ROOT, "crates", "dyne-sim2d", "scenes", "room6.txt")
+SCENE = os.path.join(ROOT, "crates", "biot-sim2d", "scenes", "room6.txt")
 H = 0.025          # grid spacing of the tutorial's shape run (m)
 PX, PY = 8, 4      # regions of the tutorial
 FOV_DEG = 45.0     # VL53L5CX field of view

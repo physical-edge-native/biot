@@ -21,8 +21,8 @@ Isaac Sim(GPU が要る)の代わりの保険。同じ部屋を 2 通りで読�
       (推定の形の精度。理想条件の room6 で使う)。
 
 使い方(リポジトリの .venv。mujoco は .venv に入れる):
-  .venv\\Scripts\\python.exe scripts\\mjcf_check.py --xml demo_out\\twin\\room.xml --scene crates\\dyne-sim2d\\scenes\\room6.txt
-  .venv\\Scripts\\python.exe scripts\\mjcf_check.py --usd demo_out\\twin\\room.usda --scene crates\\dyne-sim2d\\scenes\\room6.txt
+  .venv\\Scripts\\python.exe scripts\\mjcf_check.py --xml demo_out\\twin\\room.xml --scene crates\\biot-sim2d\\scenes\\room6.txt
+  .venv\\Scripts\\python.exe scripts\\mjcf_check.py --usd demo_out\\twin\\room.usda --scene crates\\biot-sim2d\\scenes\\room6.txt
 """
 import argparse
 import math

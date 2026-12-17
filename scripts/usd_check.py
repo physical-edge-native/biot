@@ -21,7 +21,7 @@
      近似 none の三角形メッシュは静的な物にしか使えないので「注意」として数える(--isaac-strict で FAIL)
 
 使い方(リポジトリの .venv で):
-  .venv\\Scripts\\python.exe scripts\\usd_check.py demo_out\\twin\\room.usda --scene crates\\dyne-sim2d\\scenes\\room6.txt
+  .venv\\Scripts\\python.exe scripts\\usd_check.py demo_out\\twin\\room.usda --scene crates\\biot-sim2d\\scenes\\room6.txt
 """
 import argparse
 import math

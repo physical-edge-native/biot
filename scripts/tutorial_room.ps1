@@ -24,8 +24,8 @@ $root = Split-Path -Parent $PSScriptRoot
 Set-Location $root
 $utf8 = New-Object System.Text.UTF8Encoding($false)
 
-$scene = "crates\dyne-sim2d\scenes\room6.txt"
-$readings = "crates\dyne-sim2d\scenes\room6_temp.csv"
+$scene = "crates\biot-sim2d\scenes\room6.txt"
+$readings = "crates\biot-sim2d\scenes\room6_temp.csv"
 $sim2 = "target\release\dyne-sim2d.exe"
 $foam = "target\release\dyne-foam.exe"
 $ws = "crates\sdf2d-grid-actor\target\wasm32-unknown-unknown\release\sdf2d_grid_actor.wasm"
@@ -62,7 +62,7 @@ Pop-Location
 Push-Location crates\heat2d-actor
 Invoke-Checked "heat2d-actor build" { cargo build --release --target wasm32-unknown-unknown }
 Pop-Location
-Invoke-Checked "dyne-sim2d / dyne-export build" { cargo build --release -p dyne-sim2d -p dyne-export }
+Invoke-Checked "dyne-sim2d / dyne-export build" { cargo build --release -p biot-sim2d -p biot-export }
 New-Item -ItemType Directory -Force $OutDir | Out-Null
 
 Write-Host "== [1] the dummy room: $scene (walls, furniture, 54 distance sensors on 9 devices)"

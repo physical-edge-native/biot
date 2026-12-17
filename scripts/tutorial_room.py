@@ -6,7 +6,7 @@ Every subcommand reads or writes plain files; none of them computes the temperat
 tutorial (that is Dyne's heat model, run by dyne-sim2d).
 
   readings      write the dummy temperature readings (the committed file
-                crates/dyne-sim2d/scenes/room6_temp.csv was made with this)
+                crates/biot-sim2d/scenes/room6_temp.csv was made with this)
   coarse-shape  take the room shape (.vti of the shape grid actor) at the points of the heat grid,
                 so that the OpenFOAM export can use it for walls (both grids share their points)
   check         hold-out check: leave each thermometer out, rerun Dyne, predict it (pass/fail); also
@@ -110,7 +110,7 @@ def read_readings(path):
     return [dict(r) for r in csv.DictReader(lines)]
 
 
-# ---------------------------------------------------------------- .vti (layout of crates/dyne-export/src/vti.rs)
+# ---------------------------------------------------------------- .vti (layout of crates/biot-export/src/vti.rs)
 
 
 def read_vti(path):

@@ -3,7 +3,7 @@ name = "sdf2d-grid-actor"
 version = "0.2.0"
 edition = "2021"
 license = "MIT OR Apache-2.0"
-repository = "https://github.com/physical-edge-native/dyne"
+repository = "https://github.com/physical-edge-native/biot"
 description = "WebAssembly actor: builds a 2D signed distance field of a room from range measurements"
 
 [lib]
@@ -21,7 +21,7 @@ f32 = []
 # 純Rustの数学関数 (sqrt・sin・cos・floor)。プラットフォーム非依存で決定論を保つ
 libm = "0.2"
 # ワイヤ形式v2の単一定義 (受信箱・送信箱のメッセージはこの規約のみ)
-dyne-wire = { path = "../dyne-wire" }
+dyne-wire = { git = "https://github.com/physical-edge-native/dyne", rev = "60671f25a97be640708e290e4b87e9ff9f8e3216" }
 
 [profile.release]
 panic = "abort"

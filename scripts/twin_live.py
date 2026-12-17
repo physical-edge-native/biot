@@ -27,7 +27,7 @@ PC はその結果(φ・d・w)を区画ごとに受け取って並べるだけ(C
   latest/status.json に、ノードごとの最終受信・ステップ・時刻印の遅れを書く。
 
 使い方(リポジトリの .venv で):
-  .venv\\Scripts\\python.exe scripts\\twin_live.py --broker 127.0.0.1 --scene crates\\dyne-sim2d\\scenes\\room6_move.txt
+  .venv\\Scripts\\python.exe scripts\\twin_live.py --broker 127.0.0.1 --scene crates\\biot-sim2d\\scenes\\room6_move.txt
   (実機なしの通しの試験は scripts\\twin_live_demo.ps1。偽のノードは scripts\\twin_fake_nodes.py)
 """
 import argparse

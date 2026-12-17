@@ -49,7 +49,7 @@ the slowest):
 
 ```sh
 python scripts/twin_demo.py --shape-csv docs/demo/siteA-openfoam/shape.csv --out room   # room.usda, room.xml, room.html
-cargo run --release -p dyne-export --bin dyne-foam -- case --sensors docs/demo/siteA-openfoam/readings.csv \
+cargo run --release -p biot-export --bin dyne-foam -- case --sensors docs/demo/siteA-openfoam/readings.csv \
   --shape docs/demo/siteA-openfoam/shape.csv --out roomCase --walls zero-gradient --end-time 3600 \
   --write-interval 600 --delta-t 1
 ```

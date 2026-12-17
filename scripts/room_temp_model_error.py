@@ -17,8 +17,8 @@ import numpy as np
 import twin_demo, tutorial_room as tr
 
 REPO = sys.argv[1]
-sc = twin_demo.parse_scene(REPO + "/crates/dyne-sim2d/scenes/room6.txt")
-rd = tr.read_readings(REPO + "/crates/dyne-sim2d/scenes/room6_temp.csv")
+sc = twin_demo.parse_scene(REPO + "/crates/biot-sim2d/scenes/room6.txt")
+rd = tr.read_readings(REPO + "/crates/biot-sim2d/scenes/room6_temp.csv")
 tf = tr.truth_field(sc)
 x0, y0, x1, y1 = tf["bounds"]
 h, dt, alpha = 0.1, 0.002, 1.0

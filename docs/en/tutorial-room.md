@@ -37,9 +37,9 @@ The outputs go to `demo_out/tutorial/`.
 
 | Part | Status |
 |---|---|
-| The room (walls, a desk, a bed, a bookshelf) | **Dummy**: a scene file, [`crates/dyne-sim2d/scenes/room6.txt`](../../crates/dyne-sim2d/scenes/room6.txt) |
+| The room (walls, a desk, a bed, a bookshelf) | **Dummy**: a scene file, [`crates/biot-sim2d/scenes/room6.txt`](../../crates/biot-sim2d/scenes/room6.txt) |
 | Distance readings | **Simulated**: the simulator casts rays in the dummy room and adds 2 mm of noise |
-| Thermometer readings | **Dummy**: [`room6_temp.csv`](../../crates/dyne-sim2d/scenes/room6_temp.csv), taken from a made-up temperature field (below) with a small error |
+| Thermometer readings | **Dummy**: [`room6_temp.csv`](../../crates/biot-sim2d/scenes/room6_temp.csv), taken from a made-up temperature field (below) with a small error |
 | The devices and the network between them | **Simulated**: 32 copies of each solver in one process, with virtual time and a virtual network |
 | The shape | **Computed by Dyne** from the distance readings |
 | The temperature field you see | **Computed by Dyne** from the thermometer readings |
@@ -295,8 +295,8 @@ straight line, 0.45 m from any obstacle.
 |---|---|
 | [`scripts/tutorial_room.ps1`](../../scripts/tutorial_room.ps1), [`scripts/tutorial_room.sh`](../../scripts/tutorial_room.sh) | The tutorial, from one command |
 | [`scripts/tutorial_room.py`](../../scripts/tutorial_room.py) | Dummy readings, shape on the temperature grid, the check, the pictures, the dashboard screenshot |
-| [`crates/dyne-sim2d/scenes/room6.txt`](../../crates/dyne-sim2d/scenes/room6.txt) | The dummy room and its distance sensors |
-| [`crates/dyne-sim2d/scenes/room6_temp.csv`](../../crates/dyne-sim2d/scenes/room6_temp.csv) | The dummy thermometer readings (`tutorial_room.py readings` remakes it) |
+| [`crates/biot-sim2d/scenes/room6.txt`](../../crates/biot-sim2d/scenes/room6.txt) | The dummy room and its distance sensors |
+| [`crates/biot-sim2d/scenes/room6_temp.csv`](../../crates/biot-sim2d/scenes/room6_temp.csv) | The dummy thermometer readings (`tutorial_room.py readings` remakes it) |
 | `dyne-sim2d --temp-sensors`, `--nudge-gamma`, `--obs-period`, `--init-value` | Nudging the 2D heat model to point readings (see `dyne-sim2d` source header) |
 
 To redraw the pictures of this page: add `-Figures docs\demo\tutorial`

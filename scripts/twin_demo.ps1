@@ -26,12 +26,12 @@ $root = Split-Path -Parent $PSScriptRoot
 Set-Location $root
 
 if ($Preset -eq "room6") {
-    if ($Scene -eq "") { $Scene = "crates\dyne-sim2d\scenes\room6.txt" }
+    if ($Scene -eq "") { $Scene = "crates\biot-sim2d\scenes\room6.txt" }
     if ($Steps -eq 0) { $Steps = 40 }
     $simArgs = @("--px", "8", "--py", "4", "--h", "0.025", "--zones", "64", "--fov-deg", "60", "--noise-m", "0.002")
     $pyExtra = @("--zones", "64", "--fov-deg", "60")
 } else {
-    if ($Scene -eq "") { $Scene = "crates\dyne-sim2d\scenes\cluttered.txt" }
+    if ($Scene -eq "") { $Scene = "crates\biot-sim2d\scenes\cluttered.txt" }
     if ($Steps -eq 0) { $Steps = 400 }
     $simArgs = @()
     $pyExtra = @("--zones", "8", "--fov-deg", "45", "--room-height", "2.4")
@@ -42,7 +42,7 @@ Push-Location crates\sdf2d-grid-actor
 cargo build --release --target wasm32-unknown-unknown
 if ($LASTEXITCODE -ne 0) { Pop-Location; throw "sdf2d-grid-actor のビルドに失敗" }
 Pop-Location
-cargo build --release -p dyne-sim2d
+cargo build --release -p biot-sim2d
 if ($LASTEXITCODE -ne 0) { throw "dyne-sim2d のビルドに失敗" }
 
 New-Item -ItemType Directory -Force $OutDir | Out-Null

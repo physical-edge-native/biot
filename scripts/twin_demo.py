@@ -34,7 +34,7 @@
     家具の高さ(box の 5 番目の値)を使い、外壁は天井まで伸ばす。
 
 使い方:
-  python scripts/twin_demo.py --scene crates/dyne-sim2d/scenes/room6.txt \
+  python scripts/twin_demo.py --scene crates/biot-sim2d/scenes/room6.txt \
       --shape-csv shape.csv --sim-log sim.log --out demo_out/twin/room
   (一括実行は scripts/twin_demo.ps1)
 """
@@ -403,7 +403,7 @@ def dummy_temperature(sc, bounds, step, heater, window, t_heater, t_window, t_am
 
 def read_temp_vti(path):
     """Dyne の温度場 (dyne-sim2d --vti の 2 次元の .vti、配列 u) を温度場の辞書にする (issue #96)。
-    書式は crates/dyne-export/src/vti.rs (生の little endian の Float64、各配列の前に UInt64 のバイト数)"""
+    書式は crates/biot-export/src/vti.rs (生の little endian の Float64、各配列の前に UInt64 のバイト数)"""
     b = open(path, "rb").read()
     start = b.index(b'<AppendedData encoding="raw">')
     head = b[:start].decode("utf-8")

@@ -19,7 +19,7 @@ $py = Join-Path $root ".venv\Scripts\python.exe"
 $env:PYTHONIOENCODING = "utf-8"
 $mv = Join-Path $OutDir "sim"
 New-Item -ItemType Directory -Force $mv | Out-Null
-$scene = "crates\dyne-sim2d\scenes\room6_move.txt"
+$scene = "crates\biot-sim2d\scenes\room6_move.txt"
 foreach ($st in 280, 600) {
     $csv = Join-Path $mv "move_$st.csv"
     if (-not (Test-Path $csv)) {
