@@ -10,7 +10,9 @@
 #   then dyne's steps that use the room tools, moved here with their pinned values (headers "[dyne N]"):
 #   14 (velocity import), 17 (OpenFOAM room walls, step 4 above), 18 (sensors to initial temperature), 19 (room
 #   tutorial), 22 (twin growth), 25 (MJCF), 26 (boundary figure), 30 (shape completion), 33 (cp932 console),
-#   36 (sensor angle errors), 37 (placement planner).
+#   36 (sensor angle errors), 37 (placement planner), 7 (replay of range frames, #2), and dyne's
+#   scripts/check-sim2d.ps1 [5] to [7] (more shape runs, and a control run that must fail).
+# dyne 14 also exports a field of dyne's 3D wave solver, built from the same Dyne checkout as the heat solver.
 # The room tutorial's temperature uses Dyne's 2D heat solver (crates/heat2d-actor), built from a Dyne checkout at
 # the pinned commit (file DYNE_REV): DYNE_SRC=<path to it>, or fetched into target/dyne-src when DYNE_SRC is unset.
 # Python 3.8+ with numpy and matplotlib (REQUIRE_NUMPY=1 makes them required) and mujoco (REQUIRE_MUJOCO=1).
@@ -96,9 +98,38 @@ else
   echo "${info:-}"; echo "foam room walls  FAIL (expected $ROOM_CELLS cells, $ROOM_WALL_FACES wall faces, T crc32 $ROOM_T_CRC)"; fail=1
 fi
 
-echo "== [dyne 14] OpenFOAM velocity import (OpenFOAM not run) =="
+echo "== [dyne 14] OpenFOAM case export and velocity import (OpenFOAM not run) =="
 FD="target/ci-foam"; rm -rf "$FD"; mkdir -p "$FD"
 VTI="target/release/dyne-vti${EXE}"
+foam_check() { # name, case dir, expected cells (NXxNYxNZ), expected crc32 of T
+  local name="$1" dir="$2" cells="$3" crc="$4" info
+  if info=$("$FOAM" info "$dir" 2>&1) \
+     && printf '%s\n' "$info" | grep -q "^$dir: .* case, $cells cells," \
+     && printf '%s\n' "$info" | grep -q "^T: .* crc32 $crc\$"; then
+    printf '%-16s OK (%s cells, T crc32 %s)\n' "$name" "$cells" "$crc"
+  else
+    echo "$info"; printf '%-16s FAIL (expected %s cells, T crc32 %s)\n' "$name" "$cells" "$crc"; fail=1
+  fi
+}
+# fields without walls: 2D heat from biot-sim2d, 3D wave from dyne (its split and single solutions have this CRC-32)
+(cd "$DYNE_SRC/crates/heat2d-actor" && cargo build --release --target wasm32-unknown-unknown)
+(cd "$DYNE_SRC" && cargo build --release -p dyne-native --bin dyne-native-wave3d)
+out=$("$SIM2" --wasm "$DYNE_SRC/crates/heat2d-actor/target/wasm32-unknown-unknown/release/heat2d_actor.wasm" --quiet \
+      --px 2 --py 2 --nx 33 --ny 25 --steps 200 --vti "$FD/heat2d.vti") || true
+crc=$(printf '%s\n' "$out" | sed -n 's/^crc32: split \([0-9a-f]\{8\}\) .*/\1/p')
+if [ -n "$crc" ] && "$FOAM" case --vti "$FD/heat2d.vti" --out "$FD/heat2d" --diffusivity 1e-3 --velocity 0.05,0.02,0 \
+     --faces fixed:0,fixed:0,zero-gradient,inlet-outlet:0 --end-time 10 --delta-t 0.01 --write-interval 1 > /dev/null; then
+  foam_check "foam sim2d heat" "$FD/heat2d" 33x25x1 "$crc"
+else
+  echo "$out"; echo "foam sim2d heat  FAIL (run or export)"; fail=1
+fi
+if "$DYNE_SRC/target/release/dyne-native-wave3d${EXE}" check --grid 25x23x21 --steps 100 --splits 2x2x2 \
+     --vti "$FD/wave3d.vti" > "$FD/wave3d.log" 2>&1 \
+   && "$FOAM" case --vti "$FD/wave3d.vti" --out "$FD/wave3d" > /dev/null; then
+  foam_check "foam wave3d" "$FD/wave3d" 25x23x21 2ca26bb5
+else
+  cat "$FD/wave3d.log"; echo "foam wave3d      FAIL (run or export)"; fail=1
+fi
 FX="crates/biot-export/tests/fixtures/openfoam-velocity"
 U_CRC="ux 488e48e0 uy 1c058935 uz bca80f3a"
 u_ok() { # output of dyne-foam velocity or dyne-vti info
@@ -175,6 +206,25 @@ elif [ "$nsnap" != "8" ]; then
   echo "twin-growth      FAIL ($nsnap snapshots, want 8)"; fail=1
 else
   echo "twin-growth      PASS (covered/no-distance $got; $nsnap snapshots)"
+fi
+# dyne#425: the snapshots without --leave/--fail are the single-node field, pinned (grid, position, phi, d, w; the
+# truth column comes from the scene's geometry); with --fail they come from the split run, labelled `source` = split,
+# and equal the single-node snapshots bit for bit up to the failure step (device 3 fails at step 40)
+snap_sum=$(cat "$GD/snaps"/shape_step*.csv 2>/dev/null | tr -d '\r' | cut -d, -f1-7 | cksum | tr -d '\n')
+"$SIM2" --wasm "$WS" --scene crates/biot-sim2d/scenes/room6_move_pan4h.txt --px 2 --py 2 --steps 64 --quiet \
+  --fail 3@40 --snapshot-every 8 --snapshot-dir "$GD/snaps-fail" > "$GD/fail.txt" 2>&1 || true
+snap_ok=1
+for st in 00008 00016 00024 00032 00040; do
+  cut -d, -f1-8 "$GD/snaps-fail/shape_step$st.csv" 2>/dev/null | tr -d '\r' | cmp -s - <(tr -d '\r' < "$GD/snaps/shape_step$st.csv") || snap_ok=0
+done
+nfail=$(ls "$GD/snaps-fail"/shape_step*.csv 2>/dev/null | wc -l | tr -d ' ')
+labels=$(cat "$GD/snaps-fail"/shape_step*.csv 2>/dev/null | tr -d '\r' | awk -F, 'NR>0 {print $NF}' | sort -u | tr '\n' ' ')
+if [ "$snap_sum" != "3924324136 1927500" ]; then
+  echo "twin-snapshots   FAIL (single-node snapshots changed: cksum '$snap_sum'; dyne#425)"; fail=1
+elif ! grep -q "PASS (bit-exact)" "$GD/fail.txt" || [ "$nfail" != "8" ] || [ "$labels" != "source split " ] || [ "$snap_ok" != 1 ]; then
+  cat "$GD/fail.txt"; echo "twin-snapshots   FAIL (with --fail: $nfail snapshots, labels '$labels', equal before the failure: $snap_ok)"; fail=1
+else
+  echo "twin-snapshots   PASS (single-node snapshots unchanged; with --fail 8 split snapshots, labelled, bit-exact with the single-node ones up to the failure)"
 fi
 if [ -n "$PY" ] && "$PY" -c "import numpy, matplotlib" > /dev/null 2>&1; then
   if ! "$PY" scripts/twin_growth.py --growth "$GD/growth.csv" --snapshots "$GD/snaps" --out "$GD/fig" > "$GD/fig.log" 2>&1 \
@@ -304,6 +354,62 @@ else
   echo "place            FAIL"; fail=1
 fi
 
+echo "== [dyne 7] replay of recorded range frames (#2, dyne#2) =="
+# A recorded run (range frames and node hashes, the format the firmware publishes over MQTT) must replay bit for bit
+# with a different seed, more loss and latency; flipping one bit of one range frame must fail.
+if [ -z "$PY" ]; then echo "range-replay     FAIL (no Python 3.8+ found; set PYTHON=...)"; fail=1; else
+  RT="target/ci-replay"; rm -rf "$RT"; mkdir -p "$RT"
+  expect_code() { # name, expected exit code, regex the output must contain, command...
+    local name="$1" want="$2" pat="$3"; shift 3
+    local got=0
+    "$@" > "$RT/$name.log" 2>&1 || got=$?
+    if [ "$got" -eq "$want" ] && grep -qE "$pat" "$RT/$name.log"; then printf '%-16s OK (exit %s)\n' "$name" "$got"
+    else printf '%-16s FAIL (exit %s, expected %s and /%s/; see %s)\n' "$name" "$got" "$want" "$pat" "$RT/$name.log"; fail=1; fi
+  }
+  SHAPE=(--scene crates/biot-sim2d/scenes/empty.txt --px 2 --py 2 --steps 120 --quiet)
+  expect_code "range-record" 0 "^PASS \(bit-exact\)" "$SIM2" --wasm "$WS" "${SHAPE[@]}" --loss 0.1 --replay-record "$RT/range.jsonl" --replay-hash-every 10
+  expect_code "range-replay" 0 "^ALL PASS" "$PY" scripts/hw_replay.py check "$RT/range.jsonl" --wasm "$WS" --sim "$SIM2" --out "$RT/r1" -- "${SHAPE[@]}" --seed 7 --loss 0.2 --lat-ms 5
+  expect_code "range-corrupt" 0 "^corrupted " "$PY" scripts/hw_replay.py corrupt "$RT/range.jsonl" "$RT/range_bad.jsonl" --node 1 --kind range --step 30
+  expect_code "range-1bit" 1 "^FAIL[[:space:]]*$" "$PY" scripts/hw_replay.py check "$RT/range_bad.jsonl" --wasm "$WS" --sim "$SIM2" --out "$RT/r2" -- "${SHAPE[@]}"
+fi
+
+echo "== [dyne check-sim2d 5-7] shape runs under loss, delay, pauses and partitions; a control that must fail =="
+XD="target/ci-shape-runs"; rm -rf "$XD"; mkdir -p "$XD"
+EMPTY="crates/biot-sim2d/scenes/empty.txt"; CLUT="crates/biot-sim2d/scenes/cluttered.txt"
+# the recommended forgetting settings, for the scenes with a moved box (the box moves at step 300)
+FORGET="--step-ms 66.667 --noise-m 0.008 --disagree 0.1 --decay 0.9 --w-forget 0.3"
+# name | line wanted | arguments. late-control: merging after 1 step is too early for 3x3 devices, so the run must FAIL.
+# ring-pan4h: devices in a ring that wait for each other must not stop (dyne#26)
+RUNS="empty-loss20|PASS|--scene $EMPTY --steps 300 --loss 0.2 --lat-ms 10 --lat-jitter-ms 30
+empty-pause|PASS|--scene $EMPTY --steps 300 --loss 0.1 --pause 1@2000:6000 --partition 0-2@5000:9000
+empty-3x3|PASS|--scene $EMPTY --px 3 --py 3 --steps 300 --loss 0.1 --lat-jitter-ms 20
+empty-4x1|PASS|--scene $EMPTY --px 4 --py 1 --steps 300 --loss 0.1
+clutter-2x2|PASS|--scene $CLUT --steps 400
+clutter-3x2|PASS|--scene $CLUT --px 3 --py 2 --steps 400 --loss 0.2 --lat-ms 5 --lat-jitter-ms 20 --pause 4@3000:7000
+clutter-3x2-again|PASS|--scene $CLUT --px 3 --py 2 --steps 400 --loss 0.2 --lat-ms 5 --lat-jitter-ms 20 --pause 4@3000:7000
+clutter-carve|PASS|--scene $CLUT --steps 400 --carve
+clutter-perp|PASS|--scene $CLUT --steps 400 --range-def perpendicular
+move-4x4|PASS|--scene crates/biot-sim2d/scenes/room6_move.txt --px 4 --py 4 --steps 400 --loss 0.1 --lat-ms 5 --lat-jitter-ms 10 $FORGET
+carry-4x4-view|PASS|--scene crates/biot-sim2d/scenes/room6_carry.txt --px 4 --py 4 --steps 400 --loss 0.1 --lat-ms 5 --lat-jitter-ms 10 --sweep-every 2 --decay-in-view $FORGET
+late-control|FAIL|--scene $EMPTY --px 3 --py 3 --steps 200 --delay 1
+ring-pan4h|PASS|--scene crates/biot-sim2d/scenes/room6_move_pan4h.txt --px 2 --py 2 --steps 200 --loss 0.3 --lat-jitter-ms 20"
+n=0
+while IFS='|' read -r name _ args; do
+  # shellcheck disable=SC2086
+  "$SIM2" --wasm "$WS" --quiet $args > "$XD/$name.txt" 2>&1 &
+  n=$((n + 1)); [ $((n % 4)) -ne 0 ] || wait
+done <<< "$RUNS"
+wait
+while IFS='|' read -r name want _; do
+  line=$(grep -E "^(PASS|FAIL)" "$XD/$name.txt" | tail -n 1 || true)
+  case "$want:$line" in
+    "PASS:PASS (bit-exact)"*) printf '%-18s %s\n' "$name" "$line" ;;
+    "FAIL:FAIL: "*"values differ"*) printf '%-18s OK, fails as it must (%s)\n' "$name" "$line" ;;
+    *) tail -n 5 "$XD/$name.txt"; printf '%-18s FAIL (wanted %s, got "%s")\n' "$name" "$want" "$line"; fail=1 ;;
+  esac
+done <<< "$RUNS"
+if cmp -s "$XD/clutter-3x2.txt" "$XD/clutter-3x2-again.txt"; then echo "deterministic      PASS (the same run twice prints the same bytes)"
+else echo "deterministic      FAIL ($XD/clutter-3x2.txt and clutter-3x2-again.txt differ)"; fail=1; fi
 
 if [ "$fail" -ne 0 ]; then echo "CI CHECK FAILED"; exit 1; fi
 echo "ALL CHECKS PASSED"
