@@ -5,7 +5,7 @@
 - `plot_foam.py`: draws `0/T` and `3600/T` of the case on the cell centres.
 
 ```sh
-cargo run --release -p dyne-export --bin dyne-foam -- case --sensors readings.csv --shape shape.csv \
+cargo run --release -p biot-export --bin dyne-foam -- case --sensors readings.csv --shape shape.csv \
   --out roomCase --walls zero-gradient --end-time 3600 --write-interval 600 --delta-t 1
 cd roomCase && checkMesh && scalarTransportFoam && postProcess -func writeCellCentres -time 0 && cd ..
 python plot_foam.py roomCase openfoam_room.png

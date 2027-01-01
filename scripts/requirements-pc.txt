@@ -1,0 +1,16 @@
+# Python packages of biot's scripts (from dyne's scripts/requirements-pc.txt at 60671f25, without what only dyne uses).
+# Install into the repository's .venv:  python -m pip install -r scripts/requirements-pc.txt
+numpy>=2.5
+matplotlib>=3.11
+# USD and the dashboard (twin_demo.py, usd_check.py)
+usd-core>=26.11
+# MuJoCo checks and the navigation environment
+mujoco>=4.0
+# the live twin (twin_live.py, twin_fake_nodes.py)
+paho-mqtt>=2.2
+# the distance sensor's log (vl53_log.py)
+pyserial>=3.5
+# training without a GPU (rl_train_ppo.py; pulls in torch, for a small CPU build install that first:
+# python -m pip install torch --index-url https://download.pytorch.org/whl/cpu)
+gymnasium>=1.4
+stable-baselines3>=2.9

@@ -1,2 +1,13 @@
 target/
 __pycache__/
+.venv/
+# outputs of the tutorial and the twin scripts
+demo_out/
+# solver builds with other features (scripts/shape_speedup_sweep.py)
+crates/sdf2d-grid-actor/target-*/
+# ESP-IDF (vl53-eval/)
+vl53-eval/build/
+vl53-eval/managed_components/
+vl53-eval/sdkconfig
+vl53-eval/sdkconfig.old
+vl53-eval/dependencies.lock

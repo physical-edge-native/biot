@@ -498,7 +498,7 @@ def main():
     ap.add_argument("--angle-study", action="store_true")
     ap.add_argument("--face-study", action="store_true")
     a = ap.parse_args()
-    exe = os.path.join(a.bin, "dyne-sim2d.exe")
+    exe = os.path.join(a.bin, "dyne-sim2d" + (".exe" if os.name == "nt" else ""))
     wasm = os.path.join(a.bin, "sdf2d_grid_actor.wasm")
     cfgs, sc = make_configs()
     fg = FineGrid(sc)

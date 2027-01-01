@@ -28,7 +28,7 @@ import sys
 from concurrent.futures import ThreadPoolExecutor
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-EXE = os.path.join(ROOT, "target", "release", "dyne-sim2d.exe")
+EXE = os.path.join(ROOT, "target", "release", "dyne-sim2d" + (".exe" if os.name == "nt" else ""))
 WASM = os.path.join(ROOT, "crates", "sdf2d-grid-actor", "target", "wasm32-unknown-unknown", "release",
                     "sdf2d_grid_actor.wasm")
 SCENES = os.path.join(ROOT, "crates", "biot-sim2d", "scenes")

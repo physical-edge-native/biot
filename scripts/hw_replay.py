@@ -232,7 +232,7 @@ def cmd_check(a):
     if os.name == "nt" and not exe.lower().endswith(".exe"):
         exe += ".exe"
     if not os.path.isfile(exe):
-        raise SystemExit("dyne-sim2d not found: %s (cargo build --release -p dyne-sim2d, or give --sim)" % exe)
+        raise SystemExit("dyne-sim2d not found: %s (cargo build --release -p biot-sim2d, or give --sim)" % exe)
     cmd = [exe, "--wasm", a.wasm, "--replay", rp] + (["--replay-single"] if a.single else []) + sim_args
     r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
     with open(os.path.join(out_dir, "sim.log"), "w", encoding="utf-8", newline="\n") as f:

@@ -20,8 +20,11 @@ powershell -ExecutionPolicy Bypass -File scripts\tutorial_room.ps1
 bash scripts/tutorial_room.sh
 ```
 
-You need the [installation](installation.md) steps for Rust and the
-`wasm32-unknown-unknown` target. Steps 2c and 3b also need Python with the
+You need the [installation](https://github.com/physical-edge-native/dyne/blob/60671f25a97be640708e290e4b87e9ff9f8e3216/docs/en/installation.md) steps for Rust and the
+`wasm32-unknown-unknown` target. The temperature uses Dyne's 2D heat solver; the sh
+script fetches it with git, and for PowerShell you set `DYNE_SRC` to a Dyne checkout
+at the commit in `DYNE_REV` (the PowerShell script has not been run since the move from
+dyne). Steps 2c and 3b also need Python with the
 packages of `scripts/requirements-pc.txt` (numpy, matplotlib, usd-core) in the
 repository's `.venv`; without them the script skips those parts and says so.
 The outputs go to `demo_out/tutorial/`.
@@ -46,7 +49,7 @@ The outputs go to `demo_out/tutorial/`.
 | USD, dashboard, OpenFOAM case, MuJoCo model | **Written from Dyne's results** |
 
 The same steps are meant to run with real sensors on real devices; only the
-inputs change. See the [hardware guide](hardware.md) for the devices.
+inputs change. See the [hardware guide](https://github.com/physical-edge-native/dyne/blob/60671f25a97be640708e290e4b87e9ff9f8e3216/docs/en/hardware.md) for the devices.
 
 ## Step 1: the dummy room
 
@@ -98,7 +101,7 @@ dyne-sim2d --wasm heat2d_actor.wasm --scene room6.txt --h 0.1 --px 8 --py 4 --al
 ```
 
 The same 32 devices run a second WebAssembly program, a 2D heat model
-([`crates/heat2d-actor`](../../crates/heat2d-actor)), on a 10 cm grid. The
+([`crates/heat2d-actor`](https://github.com/physical-edge-native/dyne/tree/60671f25a97be640708e290e4b87e9ff9f8e3216/crates/heat2d-actor)), on a 10 cm grid. The
 model starts at 20 C everywhere. After every step, each device pulls the model
 towards the thermometers in its own region:
 
@@ -140,7 +143,7 @@ check: FAIL
 **This model fails the check, and that is the expected result.** The model
 has no heater and no window, so it cannot predict a thermometer next to them
 (W1, beside the heater, is 6.2 C off). We checked where the error comes from
-(details and the script: [docs/design/2026-11-18-room-temperature-check.md](../design/2026-11-18-room-temperature-check.md)):
+(details and the script: [docs/design/2026-11-18-room-temperature-check.md](https://github.com/physical-edge-native/dyne/blob/60671f25a97be640708e290e4b87e9ff9f8e3216/docs/design/2026-11-18-room-temperature-check.md)):
 
 | What was changed | Hold-out error, mean / max |
 |---|---|
@@ -261,7 +264,7 @@ Sim and Isaac Lab.
 
 What has been run: on 2026-11-21 the script walked a Go2 in the USD of a real
 room computed by six ESP32 devices, in Isaac Sim 5.1 with Isaac Lab's
-pretrained policy (see [Status and limits](../../docs-site/status.md)). The
+pretrained policy (see [Status and limits](https://github.com/physical-edge-native/dyne/blob/60671f25a97be640708e290e4b87e9ff9f8e3216/docs-site/status.md)). The
 robot reached the first of four goals and then stopped, because the
 pretrained policy cannot turn in place.
 
