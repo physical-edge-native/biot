@@ -4,7 +4,7 @@
 
 biot uses the splitting library [Dyne](https://github.com/physical-edge-native/dyne): every device computes its own part of the room and exchanges only the values at the edges with its neighbours. biot was part of Dyne until December 2026.
 
-> **Status: research prototype.** One real room has been measured (2026-11-21), in one night and without calibration. The commands below run on simulated devices or on that room's record. Since the move from Dyne, nothing has been run on boards again.
+> **Status: research prototype.** One real room has been measured (2026-11-21), in one night and without calibration. Since the move from Dyne, nothing has been run on boards again.
 
 ## One real room
 
@@ -22,7 +22,7 @@ Six ESP32 boards, each with a distance sensor of 8 × 8 zones (VL53L5CX) on a sm
 | The same, with the devices' own stands on the floor | – | 120 mm |
 | Share of the visible surfaces recovered | – | 83 % |
 
-Likely causes of the gap: the sensors see the stands, the servo angles were not calibrated, the beams spread, and the devices were placed by hand.
+The run in the real room was not compared bit for bit with the simulator. Likely causes of the gap: the sensors see the stands, the servo angles were not calibrated, the beams spread, and the devices were placed by hand.
 
 ## What the twin is used for
 
@@ -34,35 +34,13 @@ Likely causes of the gap: the sensors see the stands, the servo angles were not 
 
 ![OpenFOAM on the mesh made from the real room's shape, with made-up starting temperatures](docs/img/siteA/openfoam.png)
 
-## Try it without hardware
+## Check without hardware
 
-You need [Rust](https://rustup.rs/) (stable), and run the commands from the root of this repository.
+    bash scripts/ci-check.sh
 
-```sh
-rustup target add wasm32-unknown-unknown
-cargo build --release --workspace
-(cd crates/sdf2d-grid-actor && cargo build --release --target wasm32-unknown-unknown)
-```
+This needs [Rust](https://rustup.rs/) (stable) with the `wasm32-unknown-unknown` target, and Python for some of the checks. It builds biot and runs every check that needs no hardware: among others, a room computed on several simulated devices must equal the same room computed on one device, bit for bit.
 
-**Compute a room on four simulated devices**, with 10 % of the messages lost, and compare with one device:
-
-```sh
-target/release/dyne-sim2d --wasm crates/sdf2d-grid-actor/target/wasm32-unknown-unknown/release/sdf2d_grid_actor.wasm \
-  --scene crates/biot-sim2d/scenes/room6.txt --px 2 --py 2 --steps 120 --loss 0.1 --vti room.vti
-# prints: PASS (bit-exact): 4015 points
-```
-
-**Write the real room for other tools**, from the record of 2026-11-21:
-
-```sh
-# for MuJoCo
-target/release/dyne-mjcf --shape docs/demo/siteA-openfoam/shape.csv --out room.xml
-# for OpenFOAM (the temperatures are made up)
-target/release/dyne-foam case --sensors docs/demo/siteA-openfoam/readings.csv \
-  --shape docs/demo/siteA-openfoam/shape.csv --out roomCase --walls zero-gradient
-```
-
-The commands keep the names they had in Dyne. The [room tutorial](docs/en/tutorial-room.md) goes through all steps with a made-up room. `bash scripts/ci-check.sh` runs every check that needs no hardware.
+Commands for the single tools will follow when they have been tried again after the move. The [room tutorial](docs/en/tutorial-room.md) shows all steps with a made-up room.
 
 ## Limits
 
