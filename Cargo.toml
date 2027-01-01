@@ -8,7 +8,7 @@ members = ["crates/biot-export", "crates/biot-sim2d"]
 exclude = ["crates/sdf2d-grid-actor"]
 
 [workspace.dependencies]
-dyne-core = { git = "https://github.com/physical-edge-native/dyne", rev = "60671f25a97be640708e290e4b87e9ff9f8e3216" }
-dyne-wire = { git = "https://github.com/physical-edge-native/dyne", rev = "60671f25a97be640708e290e4b87e9ff9f8e3216" }
+dyne-core = { git = "https://github.com/physical-edge-native/dyne", rev = "700a3c6795c54ff387c56007545590e6b4c6554c" }
+dyne-wire = { git = "https://github.com/physical-edge-native/dyne", rev = "700a3c6795c54ff387c56007545590e6b4c6554c" }
 # the splitting rule (dyne-split without threads or mlp-core)
-dyne-split = { git = "https://github.com/physical-edge-native/dyne", rev = "60671f25a97be640708e290e4b87e9ff9f8e3216", default-features = false }
+dyne-split = { git = "https://github.com/physical-edge-native/dyne", rev = "700a3c6795c54ff387c56007545590e6b4c6554c", default-features = false }

@@ -4,7 +4,8 @@ version = 4
 
 [[package]]
 name = "dyne-wire"
-version = "0.2.0"
+version = "0.3.0"
+source = "git+https://github.com/physical-edge-native/dyne?rev=700a3c6795c54ff387c56007545590e6b4c6554c#700a3c6795c54ff387c56007545590e6b4c6554c"
 
 [[package]]
 name = "libm"
