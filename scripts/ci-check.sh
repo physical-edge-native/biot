@@ -10,7 +10,7 @@
 #   then dyne's steps that use the room tools, moved here with their pinned values (headers "[dyne N]"):
 #   14 (velocity import), 17 (OpenFOAM room walls, step 4 above), 18 (sensors to initial temperature), 19 (room
 #   tutorial), 22 (twin growth), 25 (MJCF), 26 (boundary figure), 30 (shape completion), 33 (cp932 console),
-#   36 (sensor angle errors), 37 (placement planner), 7 (replay of range frames, #2), and dyne's
+#   36 (sensor angle errors), 37 (placement planner), 39 (slide-size figures), 7 (replay of range frames, #2), and dyne's
 #   scripts/check-sim2d.ps1 [5] to [7] (more shape runs, and a control run that must fail).
 # dyne 14 also exports a field of dyne's 3D wave solver, built from the same Dyne checkout as the heat solver.
 # The room tutorial's temperature uses Dyne's 2D heat solver (crates/heat2d-actor), built from a Dyne checkout at
@@ -352,6 +352,21 @@ if [ "$place_ok" -eq 1 ]; then
   echo "place            PASS (planned 2/4/6 devices on two rooms; 4-device plan covers 98.5% in the shape run)"
 else
   echo "place            FAIL"; fail=1
+fi
+
+echo "== [dyne 39] slide-size figures of the room twin from the published record (dyne#204) =="
+if [ -n "$PY" ] && "$PY" -c "import numpy, matplotlib" > /dev/null 2>&1; then
+  RF="target/ci-report-figures"; rm -rf "$RF"
+  if "$PY" scripts/report_figures.py --out "$RF" > target/ci-report-figures.log 2>&1 && [ -s "$RF/boundary.png" ] \
+     && [ -s "$RF/room-completion-2026-11-21.png" ] && [ -s "$RF/twin-growth-2026-11-21.png" ]; then
+    echo "report-figures   PASS (3 figures)"
+  else
+    cat target/ci-report-figures.log; echo "report-figures   FAIL"; fail=1
+  fi
+elif [ "${REQUIRE_NUMPY:-0}" = "1" ]; then
+  echo "report-figures   FAIL (numpy and matplotlib are required here)"; fail=1
+else
+  echo "report-figures   SKIP (numpy or matplotlib not installed)"
 fi
 
 echo "== [dyne 7] replay of recorded range frames (#2, dyne#2) =="
