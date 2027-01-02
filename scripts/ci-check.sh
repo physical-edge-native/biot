@@ -26,17 +26,8 @@ if [ -z "$PY" ]; then
     if "$c" -c "import sys; sys.exit(sys.version_info < (3, 8))" > /dev/null 2>&1; then PY="$c"; break; fi
   done
 fi
-if [ -z "${DYNE_SRC:-}" ]; then
-  DYNE_SRC="target/dyne-src"
-  rev="$(tr -d '\r\n' < DYNE_REV)"
-  # fetched again when DYNE_REV has moved: an older checkout (local or cached) would test the old heat solver
-  if [ "$(git -C "$DYNE_SRC" rev-parse HEAD 2> /dev/null || true)" != "$rev" ]; then
-    git init -q "$DYNE_SRC"
-    git -C "$DYNE_SRC" fetch -q --depth 1 https://github.com/physical-edge-native/dyne "$rev"
-    git -C "$DYNE_SRC" checkout -q FETCH_HEAD
-  fi
-fi
-export DYNE_SRC
+# shellcheck source=scripts/dyne-src.sh
+. scripts/dyne-src.sh
 
 echo "== [1] unit tests =="
 cargo build --release --workspace

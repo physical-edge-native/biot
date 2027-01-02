@@ -4,6 +4,7 @@
 #   3. start scripts/twin_live.py: receives tiles, re-exports USD/MJCF/HTML/JSON every few seconds, serves the dashboard
 #      open http://127.0.0.1:8765/latest/room.html?poll=3 while it runs
 # Needs: mosquitto on 127.0.0.1:1883, repo .venv with paho-mqtt, usd-core, numpy, mujoco.
+# Not run since the move from dyne (2026-12-17): nobody who worked on the move had Windows PowerShell.
 # Usage (repo root): powershell -ExecutionPolicy Bypass -File scripts\twin_live_demo.ps1 [-Seconds 120] [-Sim <dyne-sim2d.exe>] [-Wasm <sdf2d_grid_actor.wasm>]
 param(
     [int]$Seconds = 120,

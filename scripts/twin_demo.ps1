@@ -10,6 +10,8 @@
 #   1 台 64 方向・視野 60 度、測距の雑音 2 mm、格子の刻み 2.5 cm。
 # 以前の「物の多い部屋・4 台のセンサ・2x2 ノード」は -Preset cluttered で実行できる。
 #
+# Not run since the move from dyne (2026-12-17): nobody who worked on the move had Windows PowerShell.
+#
 # 使い方 (リポジトリ直下で):
 #   powershell -ExecutionPolicy Bypass -File scripts\twin_demo.ps1
 #   powershell -ExecutionPolicy Bypass -File scripts\twin_demo.ps1 -Preset cluttered

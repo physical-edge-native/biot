@@ -3,6 +3,9 @@
 # a MuJoCo model.
 # No hardware is needed. The same steps as scripts/tutorial_room.sh, for Windows PowerShell.
 #
+# Not run since the move from dyne (2026-12-17): nobody who worked on the move had Windows PowerShell.
+# The temperature uses Dyne's 2D heat solver: first set DYNE_SRC to a Dyne checkout at the commit in DYNE_REV.
+#
 # Usage (from the repository root):
 #   powershell -ExecutionPolicy Bypass -File scripts\tutorial_room.ps1             # steps 1-3
 #   powershell -ExecutionPolicy Bypass -File scripts\tutorial_room.ps1 -SimOnly    # Rust parts only (no Python)
@@ -29,7 +32,9 @@ $readings = "crates\biot-sim2d\scenes\room6_temp.csv"
 $sim2 = "target\release\dyne-sim2d.exe"
 $foam = "target\release\dyne-foam.exe"
 $ws = "crates\sdf2d-grid-actor\target\wasm32-unknown-unknown\release\sdf2d_grid_actor.wasm"
-$wh = "crates\heat2d-actor\target\wasm32-unknown-unknown\release\heat2d_actor.wasm"
+if (-not $env:DYNE_SRC) { throw "set DYNE_SRC to a Dyne checkout at the commit in DYNE_REV" }
+$heat = Join-Path $env:DYNE_SRC "crates\heat2d-actor"
+$wh = Join-Path $heat "target\wasm32-unknown-unknown\release\heat2d_actor.wasm"
 
 # Runs a native program whose standard error may be written (PowerShell 5.1 turns redirected standard error
 # into errors when ErrorActionPreference is Stop); returns its exit code
@@ -59,7 +64,7 @@ Write-Host "== [0] build: two WebAssembly actors (shape, heat) and the simulator
 Push-Location crates\sdf2d-grid-actor
 Invoke-Checked "sdf2d-grid-actor build" { cargo build --release --target wasm32-unknown-unknown }
 Pop-Location
-Push-Location crates\heat2d-actor
+Push-Location $heat
 Invoke-Checked "heat2d-actor build" { cargo build --release --target wasm32-unknown-unknown }
 Pop-Location
 Invoke-Checked "dyne-sim2d / dyne-export build" { cargo build --release -p biot-sim2d -p biot-export }

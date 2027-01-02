@@ -2,7 +2,8 @@
 # Room tutorial (docs/en/tutorial-room.md, GitHub issue #96): a dummy room with simulated devices,
 # from dummy sensor readings to Dyne's shape and temperature, then USD, a 3D dashboard, an OpenFOAM case and
 # a MuJoCo model.
-# No hardware is needed. Run from the repository root:
+# No hardware is needed. The temperature uses Dyne's 2D heat solver: DYNE_SRC=<path to a Dyne checkout>, or fetched into
+# target/dyne-src at the pinned commit (scripts/dyne-src.sh). Run from the repository root:
 #
 #   bash scripts/tutorial_room.sh                # steps 1-3 (and step 4 if you add --openfoam)
 #   bash scripts/tutorial_room.sh --sim-only     # only what needs Rust: steps 1, 2, the OpenFOAM case and the MuJoCo model
@@ -29,6 +30,9 @@ while [ $# -gt 0 ]; do
   shift
 done
 
+# shellcheck source=scripts/dyne-src.sh
+. scripts/dyne-src.sh
+
 EXE=""
 case "$(uname -s)" in MINGW*|MSYS*|CYGWIN*) EXE=".exe" ;; esac
 SCENE="crates/biot-sim2d/scenes/room6.txt"
@@ -36,7 +40,7 @@ READINGS="crates/biot-sim2d/scenes/room6_temp.csv"
 SIM2="target/release/dyne-sim2d${EXE}"
 FOAM="target/release/dyne-foam${EXE}"
 WS="crates/sdf2d-grid-actor/target/wasm32-unknown-unknown/release/sdf2d_grid_actor.wasm"
-WH="${DYNE_SRC:?set DYNE_SRC to a Dyne checkout}/crates/heat2d-actor/target/wasm32-unknown-unknown/release/heat2d_actor.wasm"
+WH="$DYNE_SRC/crates/heat2d-actor/target/wasm32-unknown-unknown/release/heat2d_actor.wasm"
 
 echo "== [0] build: two WebAssembly actors (shape, heat) and the simulator and exporter =="
 (cd crates/sdf2d-grid-actor && cargo build --release --target wasm32-unknown-unknown)

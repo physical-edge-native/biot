@@ -11,7 +11,7 @@ Each number says whether it was measured or estimated, and links to its source.
 
 ## Parts per device
 
-The device used in the 2026-11-21 room run (see [Hardware](../hardware.md)): an ESP32 development board, a
+The device used in the 2026-11-21 room run (see [Hardware](https://github.com/physical-edge-native/dyne/blob/60671f25a97be640708e290e4b87e9ff9f8e3216/docs-site/hardware.md)): an ESP32 development board, a
 VL53L5CX 8×8-zone distance sensor on an SG90-class pan servo, a breadboard, and two 2×AA battery holders.
 
 | Part | Price range (US$) | Kind | Source |
@@ -25,7 +25,7 @@ VL53L5CX 8×8-zone distance sensor on an SG90-class pan servo, a breadboard, and
 | **Six devices** (as in the 2026-11-21 run) | **about 250–390** | six times one device | |
 
 Not included: AA batteries, jumper wires, USB cables, and the PC and Wi-Fi access point that run the MQTT broker,
-DHCP and the time server (see [Hardware](../hardware.md)). The firmware targets the ESP32-DevKitC-VE (8 MB PSRAM);
+DHCP and the time server (see [Hardware](https://github.com/physical-edge-native/dyne/blob/60671f25a97be640708e290e4b87e9ff9f8e3216/docs-site/hardware.md)). The firmware targets the ESP32-DevKitC-VE (8 MB PSRAM);
 other ESP32 boards need their own board configuration.
 
 ## Time
@@ -36,7 +36,7 @@ other ESP32 boards need their own board configuration.
 | Until 50 % of the final surface coverage | about 14–20 s (20 steps) | estimate: simulator steps × 0.7–1.0 s per step measured on an ESP32 | [How the room twin grows](twin-growth.md) |
 | Until 80 % of the final surface coverage | about 25–36 s (36 steps) | estimate, as above | [How the room twin grows](twin-growth.md) |
 | Export to USD (Isaac Sim) and MJCF (MuJoCo), with an HTML view | 1.3 s | measured on 2026-11-27, see below | `scripts/twin_demo.py` |
-| Export to an OpenFOAM case | under 0.2 s | measured on 2026-11-27, see below | `dyne-foam case` ([Connecting to other tools](../connect.md#openfoam)) |
+| Export to an OpenFOAM case | under 0.2 s | measured on 2026-11-27, see below | `dyne-foam case` ([Connecting to other tools](https://github.com/physical-edge-native/dyne/blob/60671f25a97be640708e290e4b87e9ff9f8e3216/docs-site/connect.md#openfoam)) |
 
 The coverage times come from the simulator. The same measurement on hardware needs a published record of the
 2026-11-21 run, which is tracked in [#161](https://github.com/physical-edge-native/dyne/issues/161).

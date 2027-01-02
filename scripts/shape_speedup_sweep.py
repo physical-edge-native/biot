@@ -20,7 +20,9 @@ dyne-sim2d と格子型アクター (sdf2d-grid-actor のフル版。f32 版は 
   - 距離の反復の間引き --sweep-every 1 / 2 / 4
   - 視野の中だけの減衰 --decay-in-view
 
-使い方 (リポジトリのルートで。先に scripts\\build-actor-wasm.ps1 と cargo build --release -p biot-sim2d):
+使い方 (リポジトリのルートで。先に cargo build --release -p biot-sim2d と、crates/sdf2d-grid-actor で
+  cargo build --release --target wasm32-unknown-unknown
+  cargo build --release --target wasm32-unknown-unknown --features f32 --target-dir target-f32):
   .venv\\Scripts\\python.exe scripts\\shape_speedup_sweep.py [--jobs 6] [--out demo_out\\shape_speedup]
 """
 import argparse
@@ -35,7 +37,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import dynamic_shape_sweep as dss  # noqa: E402  (指標の定義を共有する)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-EXE = os.path.join(ROOT, "target", "release", "dyne-sim2d.exe")
+EXE = os.path.join(ROOT, "target", "release", "dyne-sim2d" + (".exe" if os.name == "nt" else ""))
 REL = os.path.join("wasm32-unknown-unknown", "release", "sdf2d_grid_actor.wasm")
 WASM = {
     "f64": os.path.join(ROOT, "crates", "sdf2d-grid-actor", "target", REL),
